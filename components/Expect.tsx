@@ -1,27 +1,29 @@
 'use client';
 
+import type { CSSProperties } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import s from '@/components/site.module.css';
 
 export default function Expect() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-[#FAF7F2] dark:bg-[#18181B] transition-colors duration-300">
-      <div className="container">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#3F3A34] dark:text-white mb-10 md:mb-12 text-center">
+    <section className={s.section} aria-labelledby="expect-title">
+      <div className={s.container}>
+        <div className={`${s.head} ${s.reveal}`}>
+          <h2 id="expect-title" className={s.h2}>
             {t.expect.heading}
           </h2>
-
-          <div className="space-y-5 md:space-y-6">
-            {t.expect.items.map((item, index) => (
-              <div key={index} className="flex items-center gap-4 text-lg md:text-xl">
-                <span className="text-[#C07A3D] dark:text-[#C6A75E] font-medium">—</span>
-                <span className="text-[#6B645C] dark:text-[#B3B3B3]">{item}</span>
-              </div>
-            ))}
-          </div>
         </div>
+        <ul className={s.expectList}>
+          {t.expect.items.map((item, index) => (
+            <li key={item} className={`${s.expectItem} ${s.reveal}`} style={{ '--i': index % 2 } as CSSProperties}>
+              <CheckCircle2 aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

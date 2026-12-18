@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { FileText } from 'lucide-react';
 import LegalDocument, { type LegalSection } from '@/components/LegalDocument';
 import { COMPANY } from '@/lib/company';
 
@@ -180,10 +179,9 @@ export default function TermsPage() {
     <LegalDocument
       title="Terms & Conditions"
       lastUpdated="18 December 2026"
-      icon={<FileText className="h-7 w-7 text-[#C07A3D] dark:text-[#C6A75E]" />}
       intro={
         <p>
-          <strong className="font-medium text-[#3F3A34] dark:text-white">Dual Axis</strong> (also written
+          <strong>Dual Axis</strong> (also written
           &ldquo;Dual-Axis&rdquo;) is a brand of {COMPANY.legalName} (CIN {COMPANY.cin}), registered office{' '}
           {COMPANY.registeredOffice}. By engaging Dual Axis for software development, website development, application
           development, AI solutions, design, deployment, maintenance, or related services, the client agrees to the

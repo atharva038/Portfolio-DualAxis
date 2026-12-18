@@ -107,7 +107,7 @@ export function CachedSitePreview({
         />
       ) : (
         <div
-          className="absolute inset-0 animate-pulse bg-[#E8E2D9] dark:bg-[#1F1F23]"
+          className="absolute inset-0 bg-[var(--c-paper-3)]"
           aria-hidden="true"
         />
       )}

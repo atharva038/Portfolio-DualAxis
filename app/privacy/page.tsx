@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { ShieldCheck } from 'lucide-react';
 import LegalDocument, { type LegalSection } from '@/components/LegalDocument';
 import { COMPANY } from '@/lib/company';
 
@@ -119,10 +118,9 @@ export default function PrivacyPage() {
     <LegalDocument
       title="Privacy Policy"
       lastUpdated="18 December 2026"
-      icon={<ShieldCheck className="h-7 w-7 text-[#C07A3D] dark:text-[#C6A75E]" />}
       intro={
         <p>
-          This policy explains how <strong className="font-medium text-[#3F3A34] dark:text-white">Dual Axis</strong>, a
+          This policy explains how <strong>Dual Axis</strong>, a
           brand of {COMPANY.legalName}, collects, uses and protects your personal data when you visit this website or
           work with us.
         </p>
