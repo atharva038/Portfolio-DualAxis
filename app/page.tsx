@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Philosophy from '@/components/Philosophy';
+import Proof from '@/components/Proof';
 import Footer from '@/components/Footer';
 
 const About = dynamic(() => import('@/components/About'), {
@@ -26,10 +26,10 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Philosophy />
-        <About />
+        <Proof />
         <Services />
         <Projects />
+        <About />
         <Expect />
         <Contact />
       </main>

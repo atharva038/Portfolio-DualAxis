@@ -1,69 +1,64 @@
 'use client';
 
-import SocialCards, { type CardItem } from '@/components/ui/card-fan-carousel';
-import { BlurFade } from '@/components/ui/blur-fade';
-import { AnimatedGradientText } from '@/components/ui/animated-gradient-text';
+import Image from 'next/image';
+import { ArrowUpRight, MousePointer2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { PROJECTS } from '@/lib/work';
+import s from '@/components/site.module.css';
 
 export default function Projects() {
   const { language, t } = useLanguage();
 
-  const projects: CardItem[] = [
-    {
-      alt:
-        language === 'mr'
-          ? 'SGGS इन्स्टिट्यूट — अकॅडेमिक पोर्टल & ERP (sggs.ac.in)'
-          : 'SGGS Institute of Technology — Academic ERP & Portal (sggs.ac.in)',
-      linkUrl: 'https://sggs.ac.in',
-    },
-    {
-      alt:
-        language === 'mr'
-          ? 'नानकसर साहिब ट्रस्ट — हेरिटेज & सेवा ERP (nanaksar.org)'
-          : 'Nanaksar Sahib Trust — Devotional Heritage & Seva ERP',
-      linkUrl: 'https://test.nanaksarsahib.org/',
-    },
-    {
-      alt:
-        language === 'mr'
-          ? 'सरीन फोटोग्राफी — स्टुडिओ पोर्टफोलिओ'
-          : 'Serene Photography — Studio Portfolio Website',
-      linkUrl: 'https://photographer-portfolio-mauve-nine.vercel.app',
-    },
-    {
-      alt:
-        language === 'mr'
-          ? 'ग्लो & ग्रेस — सलून & ऑनलाइन बुकिंग SaaS'
-          : 'Glow & Grace — Luxury Salon & Booking SaaS',
-      linkUrl: 'https://beauty-parler.vercel.app/',
-    },
-    {
-      alt:
-        language === 'mr'
-          ? 'जिम पोर्टफोलिओ — फिटनेस वेबसाइट'
-          : 'Gym Portfolio — Fitness Website',
-      linkUrl: 'https://gym-portfolio-theta.vercel.app/',
-    },
-  ];
-
   return (
-    <section id="work" className="bg-[#FAF7F2] py-12 transition-colors duration-300 dark:bg-[#18181B] md:py-20 lg:py-24">
-      <div className="container">
-        <BlurFade inView delay={0.1}>
-          <div className="mb-6 text-center md:mb-8">
-            <h2 className="mb-4 text-4xl font-medium text-[#3F3A34] dark:text-white md:text-5xl lg:text-6xl">
-              {t.projects.heading}{' '}
-              <AnimatedGradientText colorFrom="#C07A3D" colorTo="#D4B86A">
-                {t.projects.headingAccent}
-              </AnimatedGradientText>
-            </h2>
-            <p className="text-lg text-[#6B645C] dark:text-[#B3B3B3]">
-              {t.projects.subheading}
-            </p>
-          </div>
-        </BlurFade>
+    <section id="work" className={s.section} aria-labelledby="work-title">
+      <div className={s.container}>
+        <div className={`${s.head} ${s.reveal}`}>
+          <h2 id="work-title" className={s.h2}>
+            {t.projects.heading} {t.projects.headingAccent}
+          </h2>
+          <p className={s.lede}>{t.projects.subheading}</p>
+        </div>
 
-        <SocialCards cards={projects} />
+        <ul className={s.workList}>
+          {PROJECTS.map((project) => (
+            <li key={project.id} className={`${s.workRow} ${s.reveal}`}>
+              <div>
+                <p className={s.workTag}>{project.tag[language]}</p>
+                <h3 className={s.workTitle}>{project.fullName[language]}</h3>
+                <p className={s.workText}>{project.summary[language]}</p>
+                <div className={s.workMeta}>
+                  {project.stat && <span className={s.workStat}>{project.stat[language]}</span>}
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" className={s.textLink}>
+                    {t.projects.liveProject}
+                    <ArrowUpRight className={s.btnIcon} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={s.workShot}
+                aria-label={`${project.fullName[language]}, ${project.domain}`}
+                tabIndex={-1}
+              >
+                <Image
+                  src={project.shot.src}
+                  alt=""
+                  width={project.shot.width}
+                  height={project.shot.height}
+                  sizes="(max-width: 860px) 92vw, 44rem"
+                />
+                {project.shot.height > project.shot.width && (
+                  <span className={s.workShotHint} aria-hidden="true">
+                    <MousePointer2 />
+                    {t.projects.scrollHint}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
