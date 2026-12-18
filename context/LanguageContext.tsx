@@ -101,6 +101,9 @@ export interface Translations {
     copyright: string;
     allRightsReserved: string;
     termsLink: string;
+    privacyLink: string;
+    brandOf: string;
+    registeredOfficeLabel: string;
     contactTitle: string;
     emailLabel: string;
     phoneLabel: string;
@@ -129,13 +132,13 @@ export const translations: Record<Language, Translations> = {
       navMode: 'Navigation',
     },
     hero: {
-      badge: 'Dual Axis · Design & Development',
+      badge: 'Dual Axis · Software, Web & AI',
       titlePart1: 'Websites that feel',
       titleRight: 'right',
-      subtitlePrefix: 'Calm, thoughtful sites for',
-      rotatingNiches: ['institutions', 'devotional trusts', 'creative studios', 'businesses'],
+      subtitlePrefix: 'Calm, thoughtful software for',
+      rotatingNiches: ['institutions', 'devotional trusts', 'startups', 'businesses'],
       description:
-        'Simple solutions, thoughtfully crafted — tailored digital experiences for institutes, devotional foundations, and ambitious businesses.',
+        'Websites, apps and AI solutions, thoughtfully crafted — for institutes, devotional trusts, startups and ambitious businesses.',
       startConversation: 'Start a conversation',
       seeRecentWork: 'See recent work',
       selectedDeployments: 'Selected Client Deployments',
@@ -162,7 +165,7 @@ export const translations: Record<Language, Translations> = {
       titlePart2: 'simple things that',
       titlePart3: 'work',
       desc1:
-        "We're a two-person freelance team building calm, practical websites for studios, trusts, and ambitious businesses.",
+        'Dual Axis is the software services brand of Atindra Technology Private Limited. We are a small, hands-on team building websites, apps, ERP systems and AI tools for institutes, trusts and ambitious businesses.',
       desc2Part1: 'No noise, no unnecessary complexity —',
       desc2Part2: 'just work that feels right.',
       teamAtharvaRole: 'Developer & Architect',
@@ -171,7 +174,7 @@ export const translations: Record<Language, Translations> = {
     services: {
       heading: 'What we',
       headingAccent: 'do',
-      subheading: 'Thoughtfully crafted digital solutions for ambitious clients.',
+      subheading: 'Websites, apps and AI — built to solve real problems for real organisations.',
       coreServices: [
         {
           title: 'Website Design',
@@ -180,6 +183,14 @@ export const translations: Record<Language, Translations> = {
         {
           title: 'Web Development',
           description: 'Fast, reliable websites built with modern tech. Optimized for high performance and speed.',
+        },
+        {
+          title: 'Web & Mobile Apps',
+          description: 'Fast, easy-to-use apps for Android, iOS and the web — from first idea to launch.',
+        },
+        {
+          title: 'AI Solutions & Automation',
+          description: 'Chatbots, smart search, document processing and automations that save hours — built into how you already work.',
         },
         {
           title: 'Portfolio Sites',
@@ -256,10 +267,13 @@ export const translations: Record<Language, Translations> = {
       responseSpeed: 'Usually replies in under 1 hour',
     },
     footer: {
-      tagline: 'Websites that feel right.',
-      copyright: 'Dual Axis. All rights reserved.',
+      tagline: 'Software, websites and AI that feel right.',
+      copyright: 'Atindra Technology Private Limited. All rights reserved.',
       allRightsReserved: 'Crafted with care in Maharashtra, India.',
       termsLink: 'Terms & Conditions',
+      privacyLink: 'Privacy Policy',
+      brandOf: 'Dual Axis is a brand of',
+      registeredOfficeLabel: 'Registered office',
       contactTitle: 'Contact',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
@@ -286,13 +300,13 @@ export const translations: Record<Language, Translations> = {
       navMode: 'नेव्हिगेशन',
     },
     hero: {
-      badge: 'Dual Axis · डिझाईन आणि डेव्हलपमेंट',
+      badge: 'Dual Axis · सॉफ्टवेअर, वेब आणि AI',
       titlePart1: 'मनाला भावणाऱ्या',
       titleRight: 'वेबसाइट्स',
-      subtitlePrefix: 'शांत आणि विचारपूर्वक तयार केलेल्या साइट्स',
-      rotatingNiches: ['संस्थांसाठी', 'धार्मिक ट्रस्टसाठी', 'क्रिएटिव्ह स्टुडिओसाठी', 'व्यवसायांसाठी'],
+      subtitlePrefix: 'शांत आणि विचारपूर्वक तयार केलेले सॉफ्टवेअर',
+      rotatingNiches: ['संस्थांसाठी', 'धार्मिक ट्रस्टसाठी', 'स्टार्टअप्ससाठी', 'व्यवसायांसाठी'],
       description:
-        'साधे, सुंदर आणि प्रभावी उपाय — शैक्षणिक संस्था, धार्मिक ट्रस्ट आणि महत्त्वाकांक्षी व्यवसायांसाठी खास डिजिटल अनुभव.',
+        'वेबसाइट्स, ॲप्स आणि AI सोल्यूशन्स — शैक्षणिक संस्था, धार्मिक ट्रस्ट, स्टार्टअप्स आणि महत्त्वाकांक्षी व्यवसायांसाठी विचारपूर्वक तयार केलेले.',
       startConversation: 'संवाद सुरू करा',
       seeRecentWork: 'कामे पहा',
       selectedDeployments: 'निवडक थेट प्रकल्प (Live Deployments)',
@@ -319,7 +333,7 @@ export const translations: Record<Language, Translations> = {
       titlePart2: 'काम करणाऱ्या सोप्या गोष्टींवर',
       titlePart3: 'लक्ष केंद्रित करणारी',
       desc1:
-        'आम्ही दोन जणांची फ्रीलान्स टीम आहोत, जी संस्था, मंदिरे/ट्रस्ट आणि स्थानिक व्यवसायांसाठी शांत, विचारपूर्वक वेबसाइट्स बनवते.',
+        'Dual Axis हा Atindra Technology Private Limited चा सॉफ्टवेअर सेवा ब्रँड आहे. आम्ही एक छोटी, प्रत्यक्ष काम करणारी टीम आहोत, जी संस्था, मंदिरे/ट्रस्ट आणि व्यवसायांसाठी वेबसाइट्स, ॲप्स, ERP प्रणाली आणि AI टूल्स बनवते.',
       desc2Part1: 'कोणताही गोंधळ नाही, कोणतीही अनावश्यक क्लिष्टता नाही —',
       desc2Part2: 'फक्त मनाला भावणारे दर्जेदार काम.',
       teamAtharvaRole: 'डेव्हलपर आणि आर्किटेक्ट',
@@ -328,7 +342,7 @@ export const translations: Record<Language, Translations> = {
     services: {
       heading: 'आमच्या',
       headingAccent: 'सेवा',
-      subheading: 'महत्त्वाकांक्षी ग्राहकांसाठी विचारपूर्वक तयार केलेले आधुनिक डिजिटल उपाय.',
+      subheading: 'वेबसाइट्स, ॲप्स आणि AI — खऱ्या संस्थांच्या खऱ्या समस्या सोडवण्यासाठी.',
       coreServices: [
         {
           title: 'वेबसाइट डिझाईन',
@@ -337,6 +351,14 @@ export const translations: Record<Language, Translations> = {
         {
           title: 'वेब डेव्हलपमेंट',
           description: 'आधुनिक तंत्रज्ञानावर आधारित जलद आणि सुरक्षित वेबसाइट्स. कामगिरी आणि सुरक्षेसाठी अत्यंत अनुकूल.',
+        },
+        {
+          title: 'वेब आणि मोबाइल ॲप्स',
+          description: 'Android, iOS आणि वेबसाठी वेगवान, वापरण्यास सोपी ॲप्स — कल्पनेपासून लॉन्चपर्यंत.',
+        },
+        {
+          title: 'AI सोल्यूशन्स आणि ऑटोमेशन',
+          description: 'चॅटबॉट्स, स्मार्ट शोध, डॉक्युमेंट प्रोसेसिंग आणि वेळ वाचवणारे ऑटोमेशन — तुमच्या रोजच्या कामकाजात थेट जोडलेले.',
         },
         {
           title: 'पोर्टफोलिओ वेबसाइट्स',
@@ -412,10 +434,13 @@ export const translations: Record<Language, Translations> = {
       responseSpeed: 'सामान्यतः १ तासाच्या आत उत्तर दिले जाते',
     },
     footer: {
-      tagline: 'मनाला भावणाऱ्या आणि योग्य काम करणाऱ्या वेबसाइट्स.',
-      copyright: 'Dual Axis. सर्व हक्क राखीव.',
+      tagline: 'मनाला भावणारे सॉफ्टवेअर, वेबसाइट्स आणि AI.',
+      copyright: 'Atindra Technology Private Limited. सर्व हक्क राखीव.',
       allRightsReserved: 'महाराष्ट्रात आपुलकीने तयार केलेले.',
       termsLink: 'अटी व शर्ती',
+      privacyLink: 'गोपनीयता धोरण',
+      brandOf: 'Dual Axis हा खालील कंपनीचा ब्रँड आहे:',
+      registeredOfficeLabel: 'नोंदणीकृत कार्यालय',
       contactTitle: 'संपर्क',
       emailLabel: 'ईमेल',
       phoneLabel: 'फोन',

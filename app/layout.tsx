@@ -5,6 +5,7 @@ import { LanguageProvider } from '@/context/LanguageContext';
 import LanguageModal from '@/components/LanguageModal';
 import './globals.css';
 import { cn } from "@/lib/utils";
+import { COMPANY } from '@/lib/company';
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -19,20 +20,24 @@ const siteUrl = 'https://www.dual-axis.tech';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Dual Axis — Web Development & Design Studio',
+  title: 'Dual Axis — Software, Web & AI Solutions | Atindra Technology',
   description:
-    'A two-person freelance web development team creating calm, human-first websites for studios and local businesses. Simple solutions, thoughtfully crafted.',
+    'Dual Axis, a brand of Atindra Technology Private Limited, builds websites, web and mobile apps, ERP systems and AI solutions for institutes, trusts, startups and businesses in India.',
   keywords: [
     'web development',
     'web design',
-    'freelance developers',
+    'AI solutions',
+    'mobile app development',
+    'ERP development',
+    'software company Maharashtra',
+    'Atindra Technology',
     'portfolio websites',
     'business websites',
     'Dual Axis',
     'custom websites',
     'responsive design',
   ],
-  authors: [{ name: 'Dual Axis - Atharva & Rameshwar Sarkale' }],
+  authors: [{ name: COMPANY.legalName }],
   robots: 'index, follow',
   alternates: {
     canonical: '/',
@@ -45,9 +50,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: siteUrl,
-    title: 'Dual Axis — Web Development & Design Studio',
+    title: 'Dual Axis — Software, Web & AI Solutions',
     description:
-      'A two-person freelance web development team creating calm, human-first websites for studios and local businesses.',
+      'Websites, apps, ERP systems and AI solutions by Dual Axis, a brand of Atindra Technology Private Limited.',
     images: [
       {
         url: '/images/logo.png',
@@ -58,9 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dual Axis — Web Development & Design Studio',
+    title: 'Dual Axis — Software, Web & AI Solutions',
     description:
-      'A two-person freelance web development team creating calm, human-first websites for studios and local businesses.',
+      'Websites, apps, ERP systems and AI solutions by Dual Axis, a brand of Atindra Technology Private Limited.',
     images: ['/images/logo.png'],
   },
 };
@@ -73,44 +78,38 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'Dual Axis',
-  alternateName: 'Dual Axis Web Development',
+  alternateName: 'Dual Axis Software & AI Solutions',
   description:
-    'A two-person freelance web development team creating calm, human-first websites for studios and local businesses. We specialize in portfolio sites, business websites, and custom web solutions.',
+    'Dual Axis is the software services brand of Atindra Technology Private Limited, building websites, web and mobile apps, ERP systems and AI solutions.',
   url: siteUrl,
   logo: `${siteUrl}/images/logo.png`,
   image: `${siteUrl}/images/logo.png`,
   telephone: '+91-9156906881',
-  email: 'contact@dual-axis.tech',
   priceRange: '$$',
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'R-2 2154 9C, Keshav Nagar',
+    addressLocality: 'Latur',
+    addressRegion: 'Maharashtra',
+    postalCode: '413512',
     addressCountry: 'IN',
   },
-  geo: {
-    '@type': 'GeoCoordinates',
-    addressCountry: 'India',
+  parentOrganization: {
+    '@type': 'Organization',
+    name: COMPANY.legalName,
+    legalName: COMPANY.legalName,
+    identifier: COMPANY.cin,
   },
   sameAs: ['https://github.com/atharva038'],
-  founder: [
-    {
-      '@type': 'Person',
-      name: 'Atharva Sachin Joshi',
-      jobTitle: 'Developer',
-    },
-    {
-      '@type': 'Person',
-      name: 'Rameshwar Sarkale',
-      jobTitle: 'Developer',
-    },
-  ],
   knowsAbout: [
     'Web Development',
     'Web Design',
-    'Portfolio Websites',
-    'Business Websites',
+    'Mobile App Development',
+    'Artificial Intelligence',
+    'Business Automation',
+    'ERP Systems',
     'React',
-    'TypeScript',
-    'Frontend Development',
+    'Next.js',
   ],
   areaServed: {
     '@type': 'Country',
@@ -119,9 +118,10 @@ const structuredData = {
   serviceType: [
     'Website Design',
     'Web Development',
+    'Web & Mobile Apps',
+    'AI Solutions & Automation',
+    'ERP & Management Systems',
     'Portfolio Sites',
-    'Business Sites',
-    'Custom Web Solutions',
   ],
 };
 

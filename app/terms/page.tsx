@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import { FileText, ArrowLeft, Mail } from 'lucide-react';
+import { FileText } from 'lucide-react';
+import LegalDocument, { type LegalSection } from '@/components/LegalDocument';
+import { COMPANY } from '@/lib/company';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions — Dual Axis',
-  description:
-    'Terms and Conditions for Dual-Axis software development, website development, application development, and related services.',
+  description: `Terms and Conditions for software, website, app and AI development services by Dual Axis, a brand of ${COMPANY.legalName}.`,
   alternates: {
     canonical: '/terms',
   },
 };
 
-const sections = [
+const sections: LegalSection[] = [
   {
     id: 'project-agreement',
     title: '1. Project Agreement',
@@ -32,6 +30,8 @@ const sections = [
       'The remaining 50% payment must be cleared before final delivery, deployment, source-code handover, or transfer of project access, as applicable.',
       'Development will generally begin only after the advance payment has been received.',
       'Dual-Axis may withhold final delivery or project access until all outstanding payments are cleared.',
+      'Quoted prices are exclusive of applicable taxes, including GST, which will be charged as required by law.',
+      `Invoices are issued by, and payments must be made to, ${COMPANY.legalName}.`,
     ],
   },
   {
@@ -160,8 +160,15 @@ const sections = [
     ],
   },
   {
+    id: 'governing-law',
+    title: '17. Governing Law',
+    paragraphs: [
+      `These Terms & Conditions are governed by the laws of India. Any dispute will be subject to the jurisdiction of the courts at ${COMPANY.jurisdiction}.`,
+    ],
+  },
+  {
     id: 'acceptance',
-    title: '17. Acceptance',
+    title: '18. Acceptance',
     paragraphs: [
       'By making an advance payment, approving a quotation or proposal, signing an agreement, or otherwise engaging Dual-Axis for services, the client confirms that they have read, understood, and agreed to these Terms & Conditions.',
     ],
@@ -170,134 +177,21 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-[#FAF7F2] transition-colors duration-300 dark:bg-[#0E0E10]">
-        {/* Hero */}
-        <div className="border-b border-[#E6DED3] bg-[#F5EFE6] pt-28 dark:border-[#2A2A2E] dark:bg-[#18181B] md:pt-32">
-          <div className="container max-w-5xl pb-10 md:pb-14">
-            <Link
-              href="/"
-              className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#C07A3D] transition-colors hover:text-[#A86930] dark:text-[#C6A75E] dark:hover:text-[#D4B86A]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to home
-            </Link>
-
-            <div className="flex items-start gap-4">
-              <div className="hidden rounded-xl border border-[#C07A3D]/20 bg-[#C07A3D]/10 p-3 dark:border-[#C6A75E]/20 dark:bg-[#C6A75E]/10 sm:block">
-                <FileText className="h-7 w-7 text-[#C07A3D] dark:text-[#C6A75E]" />
-              </div>
-              <div>
-                <h1 className="mb-2 text-3xl font-medium tracking-tight text-[#3F3A34] dark:text-white md:text-4xl lg:text-5xl">
-                  Terms & Conditions
-                </h1>
-                <p className="text-sm text-[#9A948C] dark:text-[#6B6B6B]">
-                  Last updated: 27 August 2026
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#6B645C] dark:text-[#B3B3B3] md:text-lg">
-              By engaging <strong className="font-medium text-[#3F3A34] dark:text-white">Dual-Axis</strong> for software
-              development, website development, application development, design, deployment, maintenance, or related
-              services, the client agrees to the following terms.
-            </p>
-          </div>
-        </div>
-
-        <div className="container max-w-5xl py-10 md:py-14">
-          <div className="grid gap-10 lg:grid-cols-[240px_1fr] lg:gap-14">
-            {/* Table of contents — desktop */}
-            <aside className="hidden lg:block">
-              <nav className="sticky top-28 rounded-2xl border border-[#E6DED3] bg-white/60 p-5 dark:border-[#2A2A2E] dark:bg-[#18181B]/60">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#9A948C] dark:text-[#6B6B6B]">
-                  Contents
-                </p>
-                <ol className="space-y-1.5 text-sm">
-                  {sections.map((section) => (
-                    <li key={section.id}>
-                      <a
-                        href={`#${section.id}`}
-                        className="block rounded-md px-2 py-1 text-[#6B645C] transition-colors hover:bg-[#C07A3D]/8 hover:text-[#C07A3D] dark:text-[#B3B3B3] dark:hover:bg-[#C6A75E]/10 dark:hover:text-[#C6A75E]"
-                      >
-                        {section.title}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </aside>
-
-            {/* Sections */}
-            <div className="space-y-6">
-              {sections.map((section) => (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  className="scroll-mt-28 rounded-2xl border border-[#E6DED3] bg-white/70 p-6 shadow-sm dark:border-[#2A2A2E] dark:bg-[#18181B]/70 md:p-8"
-                >
-                  <h2 className="mb-4 text-lg font-medium text-[#3F3A34] dark:text-white md:text-xl">
-                    {section.title}
-                  </h2>
-
-                  {section.paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="mb-3 text-[15px] leading-relaxed text-[#6B645C] dark:text-[#B3B3B3]"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-
-                  {section.highlight && (
-                    <div className="my-4 rounded-xl border border-[#C07A3D]/25 bg-gradient-to-r from-[#C07A3D]/10 to-transparent px-5 py-4 dark:border-[#C6A75E]/25 dark:from-[#C6A75E]/10">
-                      <p className="text-base font-semibold text-[#3F3A34] dark:text-white">
-                        {section.highlight}
-                      </p>
-                    </div>
-                  )}
-
-                  {section.list && (
-                    <ul className="mt-3 space-y-2 border-l-2 border-[#C07A3D]/30 pl-4 dark:border-[#C6A75E]/30">
-                      {section.list.map((item) => (
-                        <li
-                          key={item}
-                          className="text-[15px] leading-relaxed text-[#6B645C] dark:text-[#B3B3B3]"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              ))}
-
-              {/* Contact CTA */}
-              <div className="rounded-2xl border border-[#C07A3D]/20 bg-gradient-to-br from-[#C07A3D]/10 via-transparent to-[#C6A75E]/5 p-6 dark:border-[#C6A75E]/20 md:p-8">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h3 className="mb-1 text-lg font-medium text-[#3F3A34] dark:text-white">
-                      Questions about these terms?
-                    </h3>
-                    <p className="text-sm text-[#6B645C] dark:text-[#B3B3B3]">
-                      Reach out before starting your project — we&apos;re happy to clarify.
-                    </p>
-                  </div>
-                  <Link
-                    href="/#contact"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C07A3D] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#A86930] dark:bg-[#C6A75E] dark:hover:bg-[#D4B86A]"
-                  >
-                    <Mail className="h-4 w-4" />
-                    Contact us
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <LegalDocument
+      title="Terms & Conditions"
+      lastUpdated="18 December 2026"
+      icon={<FileText className="h-7 w-7 text-[#C07A3D] dark:text-[#C6A75E]" />}
+      intro={
+        <p>
+          <strong className="font-medium text-[#3F3A34] dark:text-white">Dual Axis</strong> (also written
+          &ldquo;Dual-Axis&rdquo;) is a brand of {COMPANY.legalName} (CIN {COMPANY.cin}), registered office{' '}
+          {COMPANY.registeredOffice}. By engaging Dual Axis for software development, website development, application
+          development, AI solutions, design, deployment, maintenance, or related services, the client agrees to the
+          following terms with {COMPANY.legalName}.
+        </p>
+      }
+      sections={sections}
+      ctaTitle="Questions about these terms?"
+    />
   );
 }

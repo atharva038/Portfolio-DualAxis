@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { buildMailtoCompose, openEmailCompose } from '@/lib/email-compose';
+import { COMPANY } from '@/lib/company';
 
 const emails = [
   { address: 'atharvasjoshi2005@gmail.com', name: 'Atharva' },
@@ -26,6 +27,7 @@ export default function Footer() {
     { href: '/#work', label: t.nav.work },
     { href: '/#contact', label: t.nav.contact },
     { href: '/terms', label: t.footer.termsLink },
+    { href: '/privacy', label: t.footer.privacyLink },
   ];
 
   return (
@@ -126,6 +128,20 @@ export default function Footer() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Company legal details */}
+      <div className="border-t border-[#E6DED3]/80 dark:border-[#2A2A2E]">
+        <div className="container py-5 text-center text-xs leading-relaxed text-[#9A948C] sm:text-left dark:text-[#6B6B6B]">
+          <p>
+            {t.footer.brandOf}{' '}
+            <span className="font-medium text-[#6B645C] dark:text-[#B3B3B3]">{COMPANY.legalName}</span>
+            {' · '}CIN {COMPANY.cin}
+          </p>
+          <p className="mt-1">
+            {t.footer.registeredOfficeLabel}: {COMPANY.registeredOffice}
+          </p>
         </div>
       </div>
 
