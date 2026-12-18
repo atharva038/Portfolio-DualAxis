@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
+import { INDUSTRIES, INDUSTRY_UI } from '@/lib/industries';
 import { buildMailtoCompose, openEmailCompose } from '@/lib/email-compose';
 import { COMPANY } from '@/lib/company';
 import s from '@/components/site.module.css';
@@ -19,7 +20,7 @@ const phones = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const quickLinks = [
     { href: '/#services', label: t.nav.services },
@@ -53,6 +54,24 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={s.footerHeading}>{INDUSTRY_UI.navLabel[language]}</h2>
+            <ul className={s.footerLinks}>
+              {INDUSTRIES.slice(0, 6).map((industry) => (
+                <li key={industry.slug}>
+                  <Link href={`/industries/${industry.slug}`} className={s.footerLink}>
+                    {industry.name[language]}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/industries" className={s.footerLink}>
+                  {INDUSTRY_UI.viewAll[language]}
+                </Link>
+              </li>
             </ul>
           </div>
 
